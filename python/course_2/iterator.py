@@ -61,7 +61,29 @@ code()
 
 #by using class
 
+class Code:
+  def __init__(self):
+    self.value=1
+  def __iter__(self):
+    return self
+  def __next__(self):
+    if self.value <=5:
+      result=self.value
+      self.value+=2
+      return result
+    else:
+      raise StopIteration
+obj=Code()
+for n in obj:
+  print(n)
 
+#__init__()=initializes the object
+#__iter__()=returns the iterator
+#__next__()=gives next value
 
-
-
+#for loop ising iterator
+nums=[10,20,30,40]
+x=iter(nums)
+for i in x:
+  print(i)
+#An iterator is also an iterable, but an iterable is not necessarily an iterator
